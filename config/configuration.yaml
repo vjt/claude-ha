@@ -1,0 +1,13 @@
+# Placeholder: the first ./scripts/pull.sh replaces config/ with your real
+# configuration. This is what a freshly onboarded Home Assistant writes.
+
+# Loads default set of integrations. Do not remove.
+default_config:
+
+# Load frontend themes from the themes folder
+frontend:
+  themes: !include_dir_merge_named themes
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml

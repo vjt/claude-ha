@@ -1,0 +1,33 @@
+# Local settings and secrets: never committed, never pushed to HA
+.env
+config/secrets.yaml
+config/**/secrets.yaml
+
+# Editor and OS droppings (push.sh sends every non-ignored file under config/)
+*~
+*.swp
+.DS_Store
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# HA runtime state, if it ever lands in config/
+config/.HA_VERSION
+config/.ha_run.lock
+config/.cloud/
+config/.cache/
+config/deps/
+config/tts/
+config/backups/
+*.db
+*.db-shm
+*.db-wal
+*.log
+*.log.*
+
+# .storage is HA's internal state: ignore all of it, then track only the
+# read-only mirror the method uses (credentials redacted by the git filter).
+config/.storage/*
+!config/.storage/core.config_entries

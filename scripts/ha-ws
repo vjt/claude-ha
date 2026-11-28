@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Run ha-ws.py through the project venv (see README, "Quick start").
+REPO="$(cd "$(dirname "$0")/.." && pwd)"
+exec "$REPO/.venv/bin/python" "$REPO/scripts/ha-ws.py" "$@"

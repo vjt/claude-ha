@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Run a command on the HA host, e.g.:
+#   ./scripts/ha-ssh ha core logs
+#   ./scripts/ha-ssh ha core check
+# shellcheck source=scripts/env.sh
+source "$(dirname "$0")/env.sh"
+ha_ssh "$@"
