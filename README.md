@@ -14,6 +14,10 @@ Nothing is installed in Home Assistant: no app (add-on), no integration. You
 need an SSH key on the host, a long-lived access token, git and Python on
 your machine.
 
+It is for power users: a system administrator who knows what they are doing.
+The agent gets root on the host, and that is both where its reach comes from
+(the `ha` CLI, the logs, the backups, the core itself) and its risk.
+
 This repository is the method. Your configuration goes in `config/` of your
 own **private** clone: it is a map of your house.
 
