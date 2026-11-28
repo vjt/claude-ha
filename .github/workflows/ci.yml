@@ -1,0 +1,35 @@
+name: ci
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: shellcheck
+        run: shellcheck -x scripts/env.sh scripts/pull.sh scripts/push.sh scripts/ha-ssh scripts/ha-api scripts/ha-ws
+
+      - name: python syntax
+        run: python3 -m py_compile scripts/*.py
+
+      - name: redaction filter
+        run: |
+          in='{"key":"core.config_entries","data":{"entries":[{"data":{"password":"S1","noise_psk":"S2","trust_cookie":["S3"],"host":"h"}}]}}'
+          out="$(printf '%s' "$in" | python3 scripts/redact-secrets.py)"
+          grep -q '"host": "h"' <<<"$out"
+          grep -q '"key": "core.config_entries"' <<<"$out"
+          ! grep -E 'S[123]' <<<"$out"
+
+      # The method must not carry anyone's house: no home paths, LAN
+      # addresses or tokens outside config/ and HOUSE.md (your private files).
+      - name: leak guard
+        run: |
+          if git grep -nIE '(/home/|/Users/)[a-z]|\b(10\.[0-9]{1,3}|192\.168|172\.(1[6-9]|2[0-9]|3[01]))\.[0-9]{1,3}\.[0-9]{1,3}\b|eyJ[A-Za-z0-9_-]{20,}' -- . ':!config' ':!HOUSE.md'; then
+            echo "::error::home paths, LAN addresses or tokens above"
+            exit 1
+          fi
