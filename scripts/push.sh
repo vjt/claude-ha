@@ -44,4 +44,11 @@ fi
 
 echo "Checking the configuration..."
 ha_ssh ha core check
+
+# Your installation's own steps after a good push (HOUSE.md says what they
+# are): an executable local/post-push, which upstream never ships.
+if [[ -x $REPO/local/post-push ]]; then
+  echo "Running local/post-push..."
+  "$REPO/local/post-push"
+fi
 echo "Pushed and checked. Now reload what changed (CLAUDE.md, \"Reload\")."

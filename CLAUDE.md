@@ -6,7 +6,9 @@ nothing is edited in place on the host.
 
 If `HOUSE.md` exists, read it before anything else: it describes this
 installation (people, rooms, entities, conventions). This file is the method
-and stays generic.
+and stays generic. What is yours alone goes in `HOUSE.md` and `local/`
+(`local/post-push`, if executable, runs after every good push): upstream
+never ships either, so pulling a new version of the method never touches them.
 
 ## Access
 
