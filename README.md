@@ -1,5 +1,7 @@
 # claude-ha
 
+![A robot at a workbench sends config cards along git lines into a small house](assets/cover.jpg)
+
 A way to run a [Home Assistant](https://www.home-assistant.io/) installation
 with [Claude Code](https://claude.com/claude-code): the whole YAML
 configuration in a git repository on your machine, edited by the agent,
