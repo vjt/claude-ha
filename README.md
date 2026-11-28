@@ -139,6 +139,13 @@ What it does well:
   integration with its own permissions.
 - **UI changes are not lost.** The three-way pull takes them, and a
   conflict stops the push.
+- **The hard lessons come with it.** `docs/` has what months of running a
+  real installation this way taught: how the recorder grows and how to read
+  or recover history, the one safe procedure to hand-edit `.storage` (core
+  stopped, backup, edit, start), and how registry orphans and tombstones
+  break things later. A tool that lives inside the core, like an MCP
+  integration, cannot stop the core it runs in, so that edit is out of its
+  reach.
 - **Small.** A few hundred lines of bash and Python you can read in ten
   minutes.
 
